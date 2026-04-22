@@ -1,19 +1,40 @@
-# 🎈 Blank app template
+import streamlit as st
 
-A simple Streamlit app template for you to modify!
+st.title("Pendaftaran Mahasiswa Baru")
+st.subheader("STIH Jenderal Sudirman Lumajang")
 
-[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://blank-app-template.streamlit.app/)
+nama = st.text_input("Nama lengkap")
+umur = st.text_input("Umur")
+asal = st.text_input("Asal sekolah")
+jurusan = st.text_input("Jurusan pilihan")
 
-### How to run it on your own machine
+nilai = 0
 
-1. Install the requirements
+st.write("### Jawab pertanyaan ya ngab 😎")
 
-   ```
-   $ pip install -r requirements.txt
-   ```
+if st.radio("1. Siap kuliah serius?", ["ya", "tidak"]) == "ya":
+    nilai += 20
 
-2. Run the app
+if st.radio("2. Suka debat?", ["ya", "tidak"]) == "ya":
+    nilai += 20
 
-   ```
-   $ streamlit run streamlit_app.py
-   ```
+if st.radio("3. Ngerti dasar hukum?", ["ya", "tidak"]) == "ya":
+    nilai += 20
+
+if st.radio("4. Siap baca buku tebel?", ["ya", "tidak"]) == "ya":
+    nilai += 20
+
+if st.radio("5. Niat kuliah?", ["niat", "ikut"]) == "niat":
+    nilai += 20
+
+if st.button("Submit"):
+    st.write("### Hasil")
+    st.write("Nama:", nama)
+    st.write("Nilai:", nilai)
+
+    if nilai >= 80:
+        st.success("LULUS NGAB 🎉")
+    elif nilai >= 50:
+        st.warning("Cadangan 🗿")
+    else:
+        st.error("Belum lolos 😔")
